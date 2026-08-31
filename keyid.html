@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI雨花印象｜数创承韵雨花地 · AI筑梦少年行</title>
+
+<style>
+* { box-sizing: border-box; }
+
+:root {
+    --red: #df3d42;
+    --green: #49b9a7;
+    --orange: #f2a23b;
+    --purple: #9a70c5;
+    --ink: #51443e;
+}
+
+body {
+    margin: 0;
+    color: var(--ink);
+    font-family: "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
+    background:
+        radial-gradient(circle at 10% 8%, #dff6c8 0 80px, transparent 180px),
+        radial-gradient(circle at 92% 12%, #dff1ff 0 100px, transparent 220px),
+        linear-gradient(180deg, #dff5ff 0, #fffaf5 42%, #f7f0e8 100%);
+}
+
+button { font-family: inherit; }
+
+.page {
+    min-height: 100vh;
+    padding: 24px 16px 38px;
+    overflow: hidden;
+}
+
+.container {
+    width: min(1240px, 100%);
+    margin: auto;
+}
+
+/* ===== 标题 ===== */
+
+.header {
+    text-align: center;
+    padding: 10px 0 18px;
+}
+
+.title {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 13px;
+    flex-wrap: wrap;
+    margin: 0;
+    font-size: clamp(45px, 7vw, 82px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #222;
+    text-shadow: 2px 3px #fff;
+}
+
+.title .ai {
+    color: #df3037;
+    font-family: Georgia, serif;
+    font-style: italic;
+}
+
+.brush {
+    width: min(620px, 72%);
+    height: 9px;
+    margin: 7px auto 10px;
+    background: var(--red);
+    border-radius: 80% 20% 70% 30%;
+    transform: rotate(-2deg);
+}
+
+.slogan {
+    font-size: clamp(16px, 2vw, 22px);
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: #4d5550;
+}
+
+/* ===== 四个栏目按钮 ===== */
+
+.nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+    margin: 8px 0 21px;
+}
+
+.nav button {
+    border: 0;
+    border-radius: 15px;
+    padding: 16px 10px;
+    color: white;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 900;
+    min-height: 73px;
+    box-shadow: 0 8px 18px #685b5018;
+    transition: 0.2s;
+}
+
+.nav button:hover,
+.nav button.active {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 23px #685b5028;
+}
+
+.b1 { background: linear-gradient(135deg, #ed4146, #d7353c); }
+.b2 { background: linear-gradient(135deg, #5cc9b6, #40ae9d); }
+.b3 { background: linear-gradient(135deg, #f7b04d, #ed9630); }
+.b4 { background: linear-gradient(135deg, #a77ad1, #8f62bd); }
+
+.nav small {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+/* ===== 主体 ===== */
+
+.main {
+    display: grid;
+    grid-template-columns: minmax(0, 2.55fr) minmax(285px, 0.85fr);
+    gap: 18px;
+}
+
+.content,
+.ai {
+    background: rgba(255, 255, 255, 0.94);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px #61584f1c;
+}
+
+.content { padding: 17px; }
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 22px;
+}
+
+/* ===== 图片轮播 ===== */
+
+.photo {
+    height: 455px;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    background: #eee9df;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: opacity 0.25s ease;
+}
+
+.photo-prev,
+.photo-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.88);
+    color: #b1353a;
+    font-size: 34px;
+    line-height: 35px;
+    cursor: pointer;
+    z-index: 5;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+.photo-prev { left: 12px; }
+.photo-next { right: 12px; }
+
+.photo-prev:hover,
+.photo-next:hover {
+    transform: translateY(-50%) scale(1.1);
+}
+
+.photo-label {
+    position: absolute;
+    left: 13px;
+    bottom: 13px;
+    z-index: 4;
+    background: rgba(255,255,255,0.94);
+    border-radius: 99px;
+    padding: 7px 13px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.photo-count {
+    position: absolute;
+    right: 13px;
+    bottom: 13px;
+    z-index: 4;
+    background: rgba(0,0,0,0.48);
+    color: white;
+    border-radius: 99px;
+    padding: 6px 11px;
+    font-size: 11px;
+}
+
+.placeholder {
+    display: none;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    color: #84796e;
+    background: linear-gradient(135deg, #f7f1e9, #eaf1e6);
+}
+
+.placeholder b {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 21px;
+}
+
+/* ===== 文字 ===== */
+
+.info { padding: 12px 6px; }
+
+.info h2 {
+    margin: 7px 0;
+    color: #c9363b;
+    font-size: 32px;
+    font-weight: 900;
+}
+
+.lead {
+    margin: 0 0 15px;
+    color: #c13a3e;
+    font-size: 17px;
+    font-weight: 900;
+}
+
+.info p {
+    margin: 0 0 17px;
+    font-size: 15px;
+    line-height: 1.95;
+}
+
+.note {
+    padding: 14px 15px;
+    border-left: 5px solid #e56b63;
+    border-radius: 13px;
+    background: #fff1ed;
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+.dots {
+    padding-top: 14px;
+    text-align: center;
+    color: #cfcfcf;
+    letter-spacing: 5px;
+    font-size: 13px;
+}
+
+.dots .on { color: #d93e43; }
+
+/* ===== AI 小导游 ===== */
+
+.ai { padding: 18px; }
+
+.ai-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 2px 2px 15px;
+    border-bottom: 1px solid #f0e2dd;
+}
+
+.avatar {
+    width: 64px;
+    height: 64px;
+    display: grid;
+    place-items: center;
+    flex: none;
+    border: 4px solid #fff;
+    border-radius: 50%;
+    background: #ffdcd5;
+    font-size: 36px;
+    box-shadow: 0 4px 13px #9b4c3c1c;
+}
+
+.ai h2 {
+    margin: 0;
+    color: #b23b40;
+    font-size: 23px;
+}
+
+.ai .sub {
+    margin-top: 3px;
+    color: #8b817d;
+    font-size: 12px;
+}
+
+.question {
+    width: 100%;
+    margin-top: 11px;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: 99px;
+    background: #fff;
+    color: #87464a;
+    cursor: pointer;
+    text-align: left;
+    font-weight: 800;
+    box-shadow: 0 4px 12px #9d554512;
+}
+
+.question:hover { background: #fff0ec; }
+
+.answer {
+    min-height: 112px;
+    margin-top: 13px;
+    padding: 14px;
+    border: 1px solid #f3e6e0;
+    border-radius: 15px;
+    background: #fff9f7;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.ai-hint {
+    margin-top: 11px;
+    padding: 7px;
+    border-radius: 99px;
+    background: #ffe7e3;
+    color: #a86664;
+    text-align: center;
+    font-size: 11px;
+}
+
+/* ===== 底部 ===== */
+
+.footer {
+    margin-top:18px;
+    background:#fff8ed;
+    border-radius:16px;
+    padding:16px 22px;
+    text-align:center;
+    line-height:1.7;
+    font-size:14px;
+    box-shadow:0 7px 22px #61584f14}
+
+
+
+/* ===== 手机适配 ===== */
+
+@media (max-width: 900px) {
+    .main { grid-template-columns: 1fr; }
+    .content-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 700px) {
+    .nav {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
+    }
+
+    .nav button {
+        min-height: 68px;
+        font-size: 15px;
+    }
+
+    .content-grid { grid-template-columns: 1fr; }
+
+    .photo { height: 330px; }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 430px) {
+    .page { padding: 12px 9px 24px; }
+
+    .title {
+        font-size: 43px;
+        letter-spacing: 0;
+    }
+
+    .slogan {
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+
+    .info h2 { font-size: 27px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+<div class="container">
+
+<!-- =========================
+     顶部标题
+     ========================= -->
+
+<header class="header">
+    <h1 class="title">
+        <span class="ai">AI</span>
+        <span>雨花印象</span>
+    </h1>
+
+    <div class="brush"></div>
+
+    <div class="slogan">
+        数创承韵雨花地 · AI筑梦少年行
+    </div>
+</header>
+
+
+<!-- =========================
+     四个栏目
+     ========================= -->
+
+<nav class="nav">
+
+    <button
+        class="b1 active"
+        onclick="showTab('place', this)"
+    >
+        🏛️ 认识雨花台
+        <small>了解雨花台</small>
+    </button>
+
+    <button
+        class="b2"
+        onclick="showTab('stone', this)"
+    >
+        🪨 认识雨花石
+        <small>探索文化符号</small>
+    </button>
+
+    <button
+        class="b3"
+        onclick="showTab('spirit', this)"
+    >
+        ❤️ 感受雨花精神
+        <small>体悟精神意象</small>
+    </button>
+
+    <button
+        class="b4"
+        onclick="showTab('create', this)"
+    >
+        💡 我们的创意
+        <small>看看我们的作品</small>
+    </button>
+
+</nav>
+
+
+<!-- =========================
+     主体
+     ========================= -->
+
+<main class="main">
+
+<section class="content">
+
+<div class="content-grid">
+
+    <!-- 图片 -->
+    <div class="photo">
+
+        <img
+            id="mainImage"
+            src=""
+            alt="雨花印象"
+        >
+
+        <div
+            class="placeholder"
+            id="placeholder"
+        >
+            <div>
+                <b>待添加图片</b>
+                <span>
+                    请把图片放入
+                    index.html
+                    所在文件夹。
+                </span>
+            </div>
+        </div>
+
+        <button
+            class="photo-prev"
+            onclick="previousImage()"
+            aria-label="上一张"
+        >
+            ‹
+        </button>
+
+        <button
+            class="photo-next"
+            onclick="nextImage()"
+            aria-label="下一张"
+        >
+            ›
+        </button>
+
+        <div
+            class="photo-label"
+            id="photoLabel"
+        >
+            雨花台纪念碑
+        </div>
+
+        <div
+            class="photo-count"
+            id="photoCount"
+        >
+            1 / 1
+        </div>
+
+    </div>
+
+
+    <!-- 介绍 -->
+    <div class="info">
+
+        <h2 id="contentTitle">
+            🏛️ 认识雨花台
+        </h2>
+
+        <p
+            class="lead"
+            id="lead"
+        >
+            南京重要的红色文化地标
+        </p>
+
+        <p id="text"></p>
+
+        <div
+            class="note"
+            id="note"
+        ></div>
+
+        <div
+            class="dots"
+            id="dots"
+        ></div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     AI 小导游
+     ========================= -->
+
+<aside class="ai">
+
+<div class="ai-head">
+
+    <div class="avatar">👧</div>
+
+    <div>
+        <h2>AI小导游 ✨</h2>
+        <div class="sub">
+            你好！我是雨花小导游
+        </div>
+    </div>
+
+</div>
+
+
+<button
+    class="question"
+    onclick="ask(0)"
+>
+    🏛️ 雨花台是什么地方？
+</button>
+
+<button
+    class="question"
+    onclick="ask(1)"
+>
+    🪨 为什么有雨花石？
+</button>
+
+<button
+    class="question"
+    onclick="ask(2)"
+>
+    ❤️ 作品想表达什么精神？
+</button>
+
+<button
+    class="question"
+    onclick="ask(3)"
+>
+    💡 你们是怎么制作的？
+</button>
+
+
+<div
+    class="answer"
+    id="answer"
+>
+    👋 你好！
+    我是AI小导游。
+    <br><br>
+    点击上面的问题，
+    我来告诉你。
+</div>
+
+<div class="ai-hint">
+    点击问题 · 听AI小导游介绍雨花印象
+</div>
+
+</aside>
+
+</main>
+
+
+<!-- =========================
+     底部
+     ========================= -->
+
+<footer class="footer">
+
+<div class="footer">⭐ <b>科技让文化更生动，创意让传承更有温度。</b>
+<br>让我们用AI与创意，讲好“雨花印象”的数字故事。<br>
+</div>
+<script>
+
+/* =====================================================
+   ★★★ 图片设置区 ★★★
+
+   以后添加多张图片，只需要修改这里。
+
+   例如：
+
+   images: [
+       "yuhuatai.jpg",
+       "yuhuatai_02.jpg",
+       "yuhuatai_03.jpg"
+   ]
+
+   图片必须与 index.html 放在同一个文件夹。
+   ===================================================== */
+
+const tabs = {
+
+    /* ===== 认识雨花台 ===== */
+
+    place: {
+
+        title: "🏛️ 认识雨花台",
+
+        lead: "南京重要的红色文化地标",
+
+        images: [
+            "yuhuatai_01.jpg"
+            ,"yuhuatai_02.jpg"
+            ,"yuhuatai_03.jpeg"
+            ,"yuhuatai_04.jpg"
+            
+        ],
+
+        label: "雨花台纪念碑",
+
+        text:
+            "雨花台位于南京市南郊，已经有三千多年的历史。" +
+            "三国时期，被称为石子岗或聚宝山。" +
+            "南朝时期，佛教盛行，传说云光法师在此讲经，虔诚感动上苍，落花如雨，得名雨花台。" +
+            "雨花台体现了丰富的人文历史。",
+
+        note:
+            "🏅 雨花台是南京具有代表性的红色文化地标。" +
+            "这里有纪念碑、纪念建筑、广场和自然景观等丰富的空间元素。" +
+            "我们把这些宏观场景进行简化，" +
+            "用数字互动重新表达雨花台的文化印象。",
+    },
+
+
+    /* ===== 认识雨花石 ===== */
+
+    stone: {
+
+        title: "🪨 认识雨花石",
+
+        lead: "探索南京特色文化符号",
+
+        images: [
+
+            
+
+            "yuhuashi_01.jpg"
+            ,"yuhuashi_02.jpg"
+          
+        ],
+
+        label: "雨花石展示",
+
+        text:
+            "雨花石千姿百态，色彩丰富，五彩缤纷。" +
+            "雨花石成像成景天然妙丽，日月山川等都可以在雨花石中显现，是大自然赐予的天然瑰宝。" +
+            "雨花石被誉为“石中皇后”，是“通灵宝玉”的创作原型。" ,
+
+        note:
+            "📌 雨花石是南京具有代表性的地域文化符号之一。" 
+    },
+
+
+    /* ===== 感受红色精神 ===== */
+
+    spirit: {
+
+        title: "❤️ 感受雨花精神",
+
+        lead: "用抽象意象表达精神气韵",
+
+        images: [
+            "spirit_01.jpg"
+            ,"spirit_02.jpeg"
+            ,"spirit_03.jpg"
+        
+        ],
+
+        label: "雨花精神意象",
+
+        text:
+            "崇高理想信念、高尚道德情操、为民牺牲的大无畏精神" +
+            "面对白色恐怖、威胁诱惑，雨花台大批革命志士坚守共产主义信仰，很多青年烈士宁死不屈信仰高于生命。" +
+            "他们坚守共产党人的气节，重家国大义，用生命践行初心，展现共产党人的道德高度。",
+
+        note:
+            "📌 我们不讲述具体人物和历史故事，" +
+           "而是通过、纪念建筑、山水等抽象符号，" +
+            "表达坚定、奉献、信念与希望等精神意象。",
+    },
+
+
+    /* ===== 我们的创意 ===== */
+
+    create: {
+
+        title: "💡 我们的创意",
+
+        lead: "数字雨花AI互动",
+
+        images: [
+            "creation.png"
+
+            /*
+            后续可以增加：
+
+            ,"creation_02.jpg"
+            ,"creation_03.jpg"
+            ,"creation_04.jpg"
+            */
+        ],
+
+        label: "作品制作过程",
+
+        text:
+            "我们通过AI的帮助。" +
+            "将雨花台相关的知识进行汇总，" +
+            "通过手机进入数字页面，" +
+            "让所有人都可以快速了解到雨花台相关的内容。",
+
+        note:
+            "📌 在网上搜索雨花台相关的图片和文段，进行AI设计" +
+            "我们获得了最终的宣传网页。"
+    }
+};
+
+
+/* =====================================================
+   当前图片
+   ===================================================== */
+
+let currentImages = [];
+let currentImageIndex = 0;
+
+
+/* =====================================================
+   切换栏目
+   ===================================================== */
+
+function showTab(key, button) {
+
+    document
+        .querySelectorAll(".nav button")
+        .forEach(function(item) {
+            item.classList.remove("active");
+        });
+
+    button.classList.add("active");
+
+    const data = tabs[key];
+
+    document
+        .getElementById("contentTitle")
+        .textContent = data.title;
+
+    document
+        .getElementById("lead")
+        .textContent = data.lead;
+
+    document
+        .getElementById("text")
+        .textContent = data.text;
+
+    document
+        .getElementById("note")
+        .textContent = data.note;
+
+    document
+        .getElementById("photoLabel")
+        .textContent = data.label;
+
+    currentImages = data.images;
+    currentImageIndex = 0;
+
+    updateImage();
+}
+
+
+/* =====================================================
+   更新图片
+   ===================================================== */
+
+function updateImage() {
+
+    const image =
+        document.getElementById("mainImage");
+
+    const placeholder =
+        document.getElementById("placeholder");
+
+    if (
+        !currentImages ||
+        currentImages.length === 0
+    ) {
+        image.style.display = "none";
+        placeholder.style.display = "flex";
+        return;
+    }
+
+    image.style.display = "block";
+    placeholder.style.display = "none";
+
+    image.style.opacity = "0.2";
+
+    image.src =
+        currentImages[currentImageIndex];
+
+    image.onload = function() {
+        image.style.opacity = "1";
+    };
+
+    image.onerror = function() {
+        image.style.display = "none";
+        placeholder.style.display = "flex";
+    };
+
+    document
+        .getElementById("photoCount")
+        .textContent =
+            (currentImageIndex + 1)
+            + " / "
+            + currentImages.length;
+
+    updateDots();
+}
+
+
+/* =====================================================
+   上一张
+   ===================================================== */
+
+function previousImage() {
+
+    if (currentImages.length === 0) {
+        return;
+    }
+
+    currentImageIndex--;
+
+    if (currentImageIndex < 0) {
+        currentImageIndex =
+            currentImages.length - 1;
+    }
+
+    updateImage();
+}
+
+
+/* =====================================================
+   下一张
+   ===================================================== */
+
+function nextImage() {
+
+    if (currentImages.length === 0) {
+        return;
+    }
+
+    currentImageIndex++;
+
+    if (
+        currentImageIndex >=
+        currentImages.length
+    ) {
+        currentImageIndex = 0;
+    }
+
+    updateImage();
+}
+
+
+/* =====================================================
+   图片圆点
+   ===================================================== */
+
+function updateDots() {
+
+    const dots =
+        document.getElementById("dots");
+
+    if (
+        !currentImages ||
+        currentImages.length <= 1
+    ) {
+        dots.innerHTML = "";
+        return;
+    }
+
+    dots.innerHTML =
+        currentImages
+            .map(function(item, index) {
+
+                if (
+                    index ===
+                    currentImageIndex
+                ) {
+                    return (
+                        "<span class='on'>●</span>"
+                    );
+                }
+
+                return "○";
+            })
+            .join(" ");
+}
+
+
+/* =====================================================
+   AI小导游
+   ===================================================== */
+
+const answers = [
+
+    "雨花台是南京重要的红色文化地标，是集自然风光、历史遗迹和红色纪念于一体的著名风景区，" +
+    "拥有纪念碑、纪念建筑、广场和自然景观等文化空间。" +
+    "是了解近代中国奋斗史和感受英烈精神的重要场所。",
+
+    "雨花石是南京很有代表性的地域文化符号。" +
+    "我们把它作为连接自然、城市与文化的小窗口，" +
+    "从身边的事物认识雨花文化。",
+
+    "我们没有演绎具体人物或历史故事，" +
+    "而是通过红色飘带、建筑、山水等符号，" +
+    "用信仰、忠诚、为民、担当等关键词表达雨花精神。",
+
+    "将雨花台相关的知识进行搜集，" +
+    "通过颜色搭配、内容整理和网页互动设计，" +
+    "让数字作品和实体立体画结合起来。"
+];
+
+
+function ask(index) {
+
+    document
+        .getElementById("answer")
+        .textContent =
+            "🤖 " + answers[index];
+}
+
+
+/* =====================================================
+   页面第一次加载
+   ===================================================== */
+
+currentImages = tabs.place.images;
+currentImageIndex = 0;
+
+updateImage();
+
+</script>
+
+</body>
+</html>
